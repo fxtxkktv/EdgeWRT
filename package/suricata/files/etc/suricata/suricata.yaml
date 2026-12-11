@@ -1,0 +1,50 @@
+# Suricata 精简配置（EdgeWRT inline IPS）
+# 完整规则由 EdgeWRT 管理面板生成后写入 /var/lib/suricata/rules/
+%YAML 1.1
+---
+vars:
+  address-groups:
+    HOME_NET: "[192.168.0.0/16,10.0.0.0/8,172.16.0.0/12]"
+    EXTERNAL_NET: "any"
+    HTTP_SERVERS: "$HOME_NET"
+    SMTP_SERVERS: "$HOME_NET"
+  port-groups:
+    HTTP_PORTS: "80"
+    HTTPS_PORTS: "443"
+
+default-rule-path: /var/lib/suricata/rules
+rule-files:
+  - suricata.rules
+
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: /tmp/edgewrt/logs/suricata/eve.json
+      types:
+        - alert
+        - drop
+
+  - log-file:
+      filename: /tmp/edgewrt/logs/suricata/suricata.log
+
+  - stats:
+      enabled: yes
+      filename: /tmp/edgewrt/logs/suricata/stats.log
+      interval: 60
+
+app-layer:
+  protocols:
+    tls:
+      enabled: yes
+    http:
+      enabled: yes
+    dns:
+      enabled: yes
+
+nfq:
+  mode: repeat
+  repeat-mark: 1
+  repeat-mask: 1
+
+engine-mode: 1

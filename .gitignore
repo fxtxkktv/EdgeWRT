@@ -1,0 +1,36 @@
+# ===== OpenWrt 构建树与固件产物（体积巨大，非源码）=====
+/.build/
+/output/
+
+# ===== 本地备份与工作数据 =====
+/.backup_ui_*/
+/.workbuddy/
+
+# ===== Python 编译缓存 =====
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ===== 编译产物（由源码重新生成）=====
+*.so
+*.o
+*.a
+*.ko
+
+# ===== 运行时凭证与状态（设备现场生成，非源码）=====
+*.pid
+*.p12
+*.key
+ca-key.pem
+server-key.pem
+crl.pem
+/package/edgewrt/files/app/certs/
+
+# ===== 临时 / 备份文件 =====
+*.bak
+*.bak.*
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
