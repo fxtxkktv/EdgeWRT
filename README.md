@@ -13,7 +13,6 @@
   <a href="#-功能全景">功能全景</a> ·
   <a href="#-功能模块详解">模块详解</a> ·
   <a href="#-系统架构">系统架构</a> ·
-  <a href="#-授权体系">授权体系</a> ·
   <a href="#-快速开始">快速开始</a>
 </p>
 
@@ -33,9 +32,7 @@
   - [6. VPN 配置](#6-vpn-配置)
   - [7. 流量统计](#7-流量统计)
   - [8. 日志审计](#8-日志审计)
-  - [9. 增值服务](#9-增值服务)
 - [系统架构](#-系统架构)
-- [授权体系](#-授权体系)
 - [技术特性](#-技术特性)
 - [快速开始](#-快速开始)
 - [目录结构](#-目录结构)
@@ -65,7 +62,6 @@
 | ⚡ **转发加速** | nftables flowtable + DPI 门控，为已识别应用开快速通道，降低 CPU 负载 |
 | 📊 **全维度可视化** | 系统资源、网络 IO、连接状态、流量图表、在线用户实时监控 |
 | 🧩 **在线增值组件** | S-Box 代理、IPS、DDNS-go 等按需启用，wrapper 化在线分发 |
-| 🔑 **双版本授权** | 免费版基础功能不限期，高级版解锁 S-Box 与 IPS，本地验签离线可用 |
 
 ---
 
@@ -359,21 +355,6 @@ EdgeWRT 控制台
 
 <p align="right"><a href="#目录">↑ 返回目录</a></p>
 
-### 9. 增值服务
-
-#### 授权信息
-顶部工具栏「授权信息」弹窗展示当前版本、授权码、有效期、机器码与激活状态，并提供高级版授权码获取指引。
-
-<p align="center">
-  <img src="images/32-license.png" alt="授权信息" width="900"/>
-</p>
-
-> 高级版授权码获取请登录：<https://edgewrt.conn.im>
-
-<p align="right"><a href="#目录">↑ 返回目录</a></p>
-
----
-
 ## 🏗️ 系统架构
 
 ### 启动链路
@@ -417,28 +398,6 @@ Python Web 控制台  http(s)://<设备 IP>/
 - **VPN**：ocserv（SSL VPN）
 - **代理**：sing-box
 - **DNS/DHCP**：dnsmasq（支持 SLAAC / RA）
-
-<p align="right"><a href="#目录">↑ 返回目录</a></p>
-
----
-
-## 🔑 授权体系
-
-EdgeWRT 采用**免费版 + 高级版**双版本模式：
-
-| 版本 | 能力 |
-|---|---|
-| **免费版** | 基础功能不限期使用：系统管理、网络、DHCP/DNS、防火墙、上网行为、VPN、流量统计、日志审计等 |
-| **高级版** | 在免费版基础上解锁 **S-Box 代理（sing-box）** 与 **IPS 防御（Suricata）**，并支持在线订阅更新 |
-
-- 授权码绑定首次激活的机器，激活后本地验签、离线可用；机器码与授权状态保存在 overlay。
-- 无效或缺失授权一律安全降级为免费版，基础功能不受影响。
-- 高级功能受「插件开关 + 授权状态」双层控制。
-- 高级版授权码获取请登录：<https://edgewrt.conn.im>
-
-<p align="center">
-  <img src="images/32-license.png" alt="授权信息" width="700"/>
-</p>
 
 <p align="right"><a href="#目录">↑ 返回目录</a></p>
 
@@ -492,74 +451,6 @@ export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 - 支持从官方 OpenWrt 24.10 直接 `sysupgrade` 升级，保留网络配置与业务数据。
 - 刷机后浏览器访问设备 IP，使用默认管理员账号登录。
-- 在「授权信息」中录入授权码激活高级功能；未激活可正常使用免费版功能。
-
-> 具体升级与回退流程见仓库 `docs/SYSUPGRADE.md`。
-
-<p align="right"><a href="#目录">↑ 返回目录</a></p>
-
----
-
-## 📁 目录结构
-
-```
-EdgeWRT-OS/
-├── Makefile                     构建入口（help/sync/check/prepare/config/build）
-├── feeds.conf.default           官方 feeds + 本工程 src-link
-├── configs/                     通用 / x86_64 / arm64 构建配置
-├── package/
-│   ├── edgewrt/                 主程序包（Web / 脚本 / 模板 / hotplug）
-│   ├── EdgeAppFilter/           EAF 应用识别内核模块与特征库
-│   ├── edgewrt-deps/            全功能依赖元包
-│   └── suricata/                IPS 包
-├── compat/                      uci/ubus/nft 原生适配层与改造规则
-├── scripts/                     sync / prepare / build / check
-├── docs/                        BUILD / SYSUPGRADE / PORTING / ARCHITECTURE
-└── output/                      固件产物
-```
-
-<p align="right"><a href="#目录">↑ 返回目录</a></p>
-
----
-
-## 🖼️ 截图索引
-
-| 序号 | 功能 | 图片 |
-|---|---|---|
-| 01 | 登录页 | `images/01-login.png` |
-| 02 | 欢迎主页 | `images/02-home.png` |
-| 03 | 系统信息 | `images/03-systeminfo.png` |
-| 04 | 网络配置 | `images/04-networkconf.png` |
-| 05 | 路由管理 | `images/05-routeconf.png` |
-| 06 | DNS 服务 | `images/06-dnsservconf.png` |
-| 07 | DHCP 服务 | `images/07-dhcpservconf.png` |
-| 08 | 转发加速 | `images/08-flowaccel.png` |
-| 09 | S-Box 代理 | `images/09-singbox.png` |
-| 10 | 行为分析 | `images/10-appfilter-behavior.png` |
-| 11 | 行为策略管理 | `images/11-appfilter-policy.png` |
-| 12 | 应用特征库 | `images/12-appfilter-feature.png` |
-| 13 | 终端管理 | `images/13-macfilter.png` |
-| 14 | 网络对象 | `images/14-netobj.png` |
-| 15 | 防火墙规则定义 | `images/15-utmrule.png` |
-| 16 | 转发规则 | `images/16-natrule.png` |
-| 17 | 映射规则 | `images/17-maprule.png` |
-| 18 | 连接状态 | `images/18-connstat.png` |
-| 19 | 安全防护 | `images/19-safeconfig.png` |
-| 20 | IPS 防御 | `images/20-ips.png` |
-| 21 | VPN 服务管理 | `images/21-vpnservconf.png` |
-| 22 | VPN 节点管理 | `images/22-vnodemgr.png` |
-| 23 | VPN 证书管理 | `images/23-certmgr.png` |
-| 24 | VPN 用户管理 | `images/24-user.png` |
-| 25 | VPN 策略管理 | `images/25-policyconf.png` |
-| 26 | 流量图表 | `images/26-traffic.png` |
-| 27 | 主机限速 | `images/27-traffic-rate.png` |
-| 28 | 隧道日志 | `images/28-vpnlog.png` |
-| 29 | 操作日志 | `images/29-applog.png` |
-| 30 | 地址分配 | `images/30-dhcpleases.png` |
-| 31 | 防御日志 | `images/31-ipsevents.png` |
-| 32 | 授权信息 | `images/32-license.png` |
-
-<p align="right"><a href="#目录">↑ 返回目录</a></p>
 
 ---
 
