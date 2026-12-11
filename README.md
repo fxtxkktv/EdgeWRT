@@ -254,22 +254,8 @@ EdgeWRT 控制台
 
 ### 5. 入侵防护
 
-#### 连接状态
-实时查看当前网络连接跟踪状态，便于定位异常连接与排查策略命中情况。
-
-<p align="center">
-  <img src="images/18-connstat.png" alt="连接状态" width="900"/>
-</p>
-
-#### 安全防护
-配置会话超时等防护参数，与 IPS 引擎协同工作。
-
-<p align="center">
-  <img src="images/19-safeconfig.png" alt="安全防护" width="900"/>
-</p>
-
 #### IPS 防御（高级版）
-基于 Suricata 的入侵防御系统，支持规则集管理、防护 / 检测模式切换、日志级别设置，以及 IPS 事件审计。通过 NFQUEUE 与防火墙联动，对命中规则流量执行阻断。
+入侵防御系统，支持规则集管理、防护 / 检测模式切换、日志级别设置，以及 IPS 事件审计。通过 NFQUEUE 与防火墙联动，对命中规则流量执行阻断。
 
 <p align="center">
   <img src="images/20-ips.png" alt="IPS 防御" width="900"/>
@@ -299,13 +285,6 @@ EdgeWRT 控制台
   <img src="images/23-certmgr.png" alt="VPN 证书管理" width="900"/>
 </p>
 
-#### 用户管理
-管理 VPN 账号，支持按用户或策略组下发访问权限。
-
-<p align="center">
-  <img src="images/24-user.png" alt="VPN 用户管理" width="900"/>
-</p>
-
 #### 策略管理
 以 ProfileXML 方式配置客户端策略，支持策略组、路由推送、DNS 下发。VPN 拨入客户端 IP 会自动加入动态地址组，与防火墙策略联动。
 
@@ -333,59 +312,9 @@ EdgeWRT 控制台
 
 <p align="right"><a href="#目录">↑ 返回目录</a></p>
 
-### 8. 日志审计
-
-完整记录 VPN 隧道、管理操作、地址分配与 IPS 防御事件，满足运维追溯与合规审计需求。
-
-<p align="center">
-  <img src="images/28-vpnlog.png" alt="隧道日志" width="900"/>
-</p>
-
-<p align="center">
-  <img src="images/29-applog.png" alt="操作日志" width="900"/>
-</p>
-
-<p align="center">
-  <img src="images/30-dhcpleases.png" alt="地址分配" width="900"/>
-</p>
-
-<p align="center">
-  <img src="images/31-ipsevents.png" alt="防御日志" width="900"/>
-</p>
-
 <p align="right"><a href="#目录">↑ 返回目录</a></p>
 
 ---
-
-## ✨ 技术特性
-
-### 原生化改造
-
-- 服务管理走统一 `edgewrt-service`，不依赖 systemd / RHEL 路径
-- UCI 为接口 / 路由持久化事实源，配置自动生成运行时 `config.ini`
-- 网络事件走 netifd hotplug + ubus；接口页面直接读取 OpenWrt 真实网络状态
-- 与官方 firewall4 隔离，使用独立 nftables 表
-- 移除 LuCI / uhttpd，EdgeWRT 独占 Web 入口；SSH / 串口为救援通道
-
-### 差异化能力
-
-- **IP/IP 段匹配**：内核模块支持按 IP / 网段匹配策略
-- **时长 / 流量上限修复**：统一 MAC 大小写与边界判断，策略执行更准确
-- **数据持久化**：行为记录写入 `/overlay/edgewrt/eaf`，重启不丢
-- **VPN 动态地址组**：拨入客户端 IP 自动加入网络对象，与防火墙 / 路由规则联动
-- **IPS 兼容**：采用 `mode: accept` 规避策略路由 mark 冲突
-
-### 在线组件
-
-S-Box、IPS、DDNS-go 等组件采用 wrapper 化按需分发。
-
-<p align="right"><a href="#目录">↑ 返回目录</a></p>
-
----
-
-## 🚀 快速开始
-
-### 构建固件
 
 ```bash
 make sync                        # 同步业务代码
