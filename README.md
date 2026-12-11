@@ -54,11 +54,11 @@
 
 | 亮点 | 说明 |
 |---|---|
-| 🖥️ **统一 Web 管理** | 独立控制台接管 HTTP 80 / HTTPS 443，移除 LuCI/uhttpd，深浅双主题、响应式布局 |
+| 🖥️ **统一 Web 管理** | 独立控制台接管 HTTP 80 / HTTPS 443，深浅双主题、响应式布局 |
 | 🧭 **原生网络融合** | 接口数据直接来自 netifd / ubus / UCI，真实反映 OpenWrt 网络状态；支持 IPv4/IPv6、VLAN、WiFi |
-| 🔍 **内核级应用识别** | 自研 EAF 内核模块，支持 100+ 应用特征、IP/IP 段匹配、按时长/流量管控 |
-| 🛡️ **多层安全防护** | nftables 自研防火墙 + Suricata IPS + 网络对象联动，规则即时下发 |
-| 🔐 **企业级 SSL VPN** | 基于 ocserv，支持用户/证书/策略组/动态地址组，与防火墙策略联动 |
+| 🔍 **内核级应用识别** | 自研 内核模块，支持 500+ 应用特征、IP/IP 段匹配、按时长/流量管控 |
+| 🛡️ **多层安全防护** | nftables 自研防火墙 + IPS + 网络对象联动，规则即时下发 |
+| 🔐 **企业级 SSL VPN** | 基于 SSLVPN协议，支持用户/证书/策略组/动态地址组，与防火墙策略联动 |
 | ⚡ **转发加速** | nftables flowtable + DPI 门控，为已识别应用开快速通道，降低 CPU 负载 |
 | 📊 **全维度可视化** | 系统资源、网络 IO、连接状态、流量图表、在线用户实时监控 |
 | 🧩 **在线增值组件** | S-Box 代理、IPS、DDNS-go 等按需启用，wrapper 化在线分发 |
@@ -82,7 +82,7 @@ EdgeWRT 控制台
 │   ├── DHCP 服务     地址池、租约、IPv6 SLAAC/RA
 │   ├── 运维工具      连通性诊断
 │   ├── 转发加速      nftables flowtable 加速
-│   └── S-Box 代理    sing-box 多协议代理（高级版）
+│   └── S-Box 代理     多协议代理（高级版）
 ├── 上网行为
 │   ├── 行为分析      应用/终端实时行为
 │   ├── 策略管理      基于应用/分类/时段/对象的管控策略
@@ -98,7 +98,7 @@ EdgeWRT 控制台
 │   ├── 安全防护      会话超时、防护参数
 │   └── IPS 防御      Suricata 规则、模式、日志级别（高级版）
 ├── VPN 配置
-│   ├── 服务管理      ocserv 服务状态与在线用户
+│   ├── 服务管理       服务状态与在线用户
 │   ├── 节点管理      接入节点
 │   ├── 证书管理      CA / 服务端 / 客户端证书
 │   ├── 用户管理      VPN 账号
@@ -184,7 +184,7 @@ EdgeWRT 控制台
 </p>
 
 #### S-Box 代理（高级版）
-集成 sing-box，提供入站配置、出站配置、路由规则、用户管理、运行日志五个维度管理。支持服务状态控制与配置热加载。
+集成 ，提供入站配置、出站配置、路由规则、用户管理、运行日志五个维度管理。支持服务状态控制与配置热加载。
 
 <p align="center">
   <img src="images/09-singbox.png" alt="S-Box 代理" width="900"/>
@@ -195,7 +195,7 @@ EdgeWRT 控制台
 ### 3. 上网行为管理
 
 #### 行为分析
-基于内核 EAF 模块实时分析内网终端的应用使用情况，按应用、分类、终端多维度展示，支持流量与时长统计。
+基于内核模块实时分析内网终端的应用使用情况，按应用、分类、终端多维度展示，支持流量与时长统计。
 
 <p align="center">
   <img src="images/10-appfilter-behavior.png" alt="行为分析" width="900"/>
@@ -279,7 +279,7 @@ EdgeWRT 控制台
 
 ### 6. VPN 配置
 
-基于 ocserv 的企业级 SSL VPN 方案，提供完整的服务、节点、证书、用户、策略管理闭环。
+基于  的企业级 SSL VPN 方案，提供完整的服务、节点、证书、用户、策略管理闭环。
 
 #### 服务管理
 查看 VPN 服务运行状态与在线用户列表（用户、来源、代理、主机名、连接时长等），支持服务启停。
@@ -355,52 +355,6 @@ EdgeWRT 控制台
 
 <p align="right"><a href="#目录">↑ 返回目录</a></p>
 
-## 🏗️ 系统架构
-
-### 启动链路
-
-```
-官方 OpenWrt 24.10 sysupgrade
-        │
-        ▼
-/etc/init.d/edgewrt （唯一开机钩子，刻意不用 procd）
-        │  edgewrt-native prepare / sync-config
-        │  ensure_ubusd（按需拉起）
-        ▼
-edgewrt-service （自管服务唯一入口）
-        │  edgewrt / dnsmasq / sing-box / suricata /
-        │  flowaccel / appfilter / eafd / ddns-go /
-        │  ocserv / networks / vpnconn / firewall
-        ▼
-Python Web 控制台  http(s)://<设备 IP>/
-```
-
-> 设计要点：全系统仅一个开机钩子，所有 EdgeWRT 自管服务统一由 `edgewrt-service` 管理，避免 procd/ubus 覆盖状态查询导致 Web 卡死。
-
-### 配置与数据
-
-| 类型 | 事实源 |
-|---|---|
-| 接口 / 路由持久化 | UCI（`network`、`edgewrtroute`、`network-rule`） |
-| 服务开关与运行配置 | DB `service_autostart` / `sysattr` / 插件目录配置 |
-| 业务数据 | `/overlay/edgewrt`（sysupgrade 保留） |
-| 运行时日志 | `/tmp/log` |
-| Web 配置 | UCI `edgewrt` → 生成运行时 `config.ini` |
-
-### 关键技术栈
-
-- **底座**：OpenWrt 24.10，Linux 6.6.x
-- **Web**：Python 3 + Bottle + gevent，深浅双主题
-- **网络**：netifd / ubus / hotplug / UCI
-- **防火墙**：nftables（自研 `inet edgewrt` 表）
-- **应用识别**：自研 EAF 内核模块 + 特征库
-- **IPS**：Suricata + NFQUEUE
-- **VPN**：ocserv（SSL VPN）
-- **代理**：sing-box
-- **DNS/DHCP**：dnsmasq（支持 SLAAC / RA）
-
-<p align="right"><a href="#目录">↑ 返回目录</a></p>
-
 ---
 
 ## ✨ 技术特性
@@ -415,15 +369,15 @@ Python Web 控制台  http(s)://<设备 IP>/
 
 ### 差异化能力
 
-- **IP/IP 段匹配**：EAF 内核模块支持按 IP / 网段匹配策略（哈希上限 1024 段）
+- **IP/IP 段匹配**：内核模块支持按 IP / 网段匹配策略
 - **时长 / 流量上限修复**：统一 MAC 大小写与边界判断，策略执行更准确
 - **数据持久化**：行为记录写入 `/overlay/edgewrt/eaf`，重启不丢
 - **VPN 动态地址组**：拨入客户端 IP 自动加入网络对象，与防火墙 / 路由规则联动
-- **IPS 兼容**：Suricata 采用 `mode: accept` 规避策略路由 mark 冲突
+- **IPS 兼容**：采用 `mode: accept` 规避策略路由 mark 冲突
 
 ### 在线组件
 
-S-Box、IPS、DDNS-go 等组件采用 wrapper 化按需分发：启用开关只写配置，不立即下载；服务真正启动时由 wrapper 依次检查本地 ipk → 持久缓存 → 在线下载 → 解压到 `/tmp` 执行，减少固件体积。
+S-Box、IPS、DDNS-go 等组件采用 wrapper 化按需分发。
 
 <p align="right"><a href="#目录">↑ 返回目录</a></p>
 
