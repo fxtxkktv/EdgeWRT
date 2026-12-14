@@ -7,6 +7,8 @@
 <p align="center">
   <strong>一套基于 OpenWrt 的原生化智能路由 / VPN / 安全网关系统</strong><br/>
   统一 Web 管理 · 应用识别 · 入侵防御 · SSL VPN · 防火墙 · 流量治理 · 在线增值服务
+  在线体验Demo:    https://edgewrt-demo.conn.im demo用户: demo   密码: password
+  特征库更新:      https://edgewrt.conn.im
 </p>
 
 <p align="center">
@@ -47,9 +49,6 @@
 系统把过去需要在多台设备上分别完成的工作——**路由 / 交换、DNS / DHCP、VPN 互联、应用识别管控、入侵防御、防火墙策略、流量治理、日志审计**——整合到一个一致的 Web 控制台中，管理员只需一个界面即可完成全部配置。
 
 > 目标形态：可从官方 OpenWrt 24.10 直接 `sysupgrade` 升级的原生固件，保留网络配置与业务数据，兼容 x86_64 与 ARM64 架构。
----
-在线体验Demo:    https://edgewrt-demo.conn.im demo用户: demo   密码: password 
-特征库更新:      https://edgewrt.conn.im
 ---
 
 ## 核心亮点
