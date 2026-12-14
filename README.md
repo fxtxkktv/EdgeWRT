@@ -8,7 +8,7 @@
   <strong>一套基于 OpenWrt 的原生化智能路由 / VPN / 安全网关系统</strong><br/>
   统一 Web 管理 · 应用识别 · 入侵防御 · SSL VPN · 防火墙 · 流量治理 · 上网行为 <br/>
   <strong>在线体验Demo:    https://edgewrt-demo.conn.im demo用户: demo   密码: password</strong><br/>
-  特征库更新:      https://edgewrt.conn.im
+  <strong>特征库更新:      https://edgewrt.conn.im</strong>
 </p>
 
 <p align="center">
@@ -37,8 +37,6 @@
 - [系统架构](#-系统架构)
 - [技术特性](#-技术特性)
 - [快速开始](#-快速开始)
-- [目录结构](#-目录结构)
-- [截图索引](#-截图索引)
 
 ---
 
@@ -62,7 +60,7 @@
 | 🔐 **企业级 SSL VPN** | 基于 SSLVPN协议，支持用户/证书/策略组/动态地址组，与防火墙策略联动 |
 | ⚡ **转发加速** | nftables flowtable + DPI 门控，为已识别应用开快速通道，降低 CPU 负载 |
 | 📊 **全维度可视化** | 系统资源、网络 IO、连接状态、流量图表、在线用户实时监控 |
-| 🧩 **在线增值组件** | S-Box 代理、IPS、DDNS-go 等按需启用，wrapper 化在线分发 |
+| 🧩 **在线组件** | S-Box 代理、IPS、DDNS-go 等按需启用，wrapper 化在线分发 |
 
 ---
 
