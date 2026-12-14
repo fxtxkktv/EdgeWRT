@@ -6,8 +6,8 @@
 
 <p align="center">
   <strong>一套基于 OpenWrt 的原生化智能路由 / VPN / 安全网关系统</strong><br/>
-  统一 Web 管理 · 应用识别 · 入侵防御 · SSL VPN · 防火墙 · 流量治理 · 在线增值服务
-  在线体验Demo:    https://edgewrt-demo.conn.im demo用户: demo   密码: password
+  统一 Web 管理 · 应用识别 · 入侵防御 · SSL VPN · 防火墙 · 流量治理 · 上网行为 <br/>
+  <strong>在线体验Demo:    https://edgewrt-demo.conn.im demo用户: demo   密码: password</strong><br/>
   特征库更新:      https://edgewrt.conn.im
 </p>
 
