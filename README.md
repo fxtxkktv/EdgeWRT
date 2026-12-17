@@ -1,21 +1,24 @@
 # EdgeWRT — 下一代智能边界网关系统
 
-<p align="center">
-  <img src="images/02-home.png" alt="EdgeWRT 主界面" width="900"/>
+<p align="center">  
+  <img src="images/02-home.png" alt="EdgeWRT 主界面" width="900"/>  
 </p>
 
-<p align="center">
-  <strong>一套基于 OpenWrt 的原生化智能路由 / VPN / 安全网关系统</strong><br/>
-  统一 Web 管理 · 应用识别 · 入侵防御 · SSL VPN · 防火墙 · 流量治理 · 上网行为 <br/>
-  <strong>在线体验Demo:    https://edgewrt-demo.conn.im demo用户: demo   密码: password</strong><br/>
-  <strong>特征库更新:      https://edgewrt.conn.im</strong>
+<p align="center">  
+  **一套基于 OpenWrt 的原生化智能路由 / VPN / 安全网关系统**  
+  
+  统一 Web 管理 · 应用识别 · 入侵防御 · SSL VPN · 防火墙 · 流量治理 · 上网行为   
+  
+  **在线体验Demo（需IPv6网络）:  https://edgewrt-demo.conn.im demo  用户: demo   密码: password**  
+  
+  上网行为**特征库更新服务:      https://edgewrt.conn.im**  
 </p>
 
-<p align="center">
-  <a href="#-功能全景">功能全景</a> ·
-  <a href="#-功能模块详解">模块详解</a> ·
-  <a href="#-系统架构">系统架构</a> ·
-  <a href="#-快速开始">快速开始</a>
+<p align="center">  
+  [功能全景](#-功能全景) ·  
+  [模块详解](#-功能模块详解) ·  
+  [系统架构](#-系统架构) ·  
+  [快速开始](#-快速开始)  
 </p>
 
 ---
@@ -47,211 +50,233 @@
 系统把过去需要在多台设备上分别完成的工作——**路由 / 交换、DNS / DHCP、VPN 互联、应用识别管控、入侵防御、防火墙策略、流量治理、日志审计**——整合到一个一致的 Web 控制台中，管理员只需一个界面即可完成全部配置。
 
 > 目标形态：可从官方 OpenWrt 24.10 直接 `sysupgrade` 升级的原生固件，保留网络配置与业务数据，兼容 x86_64 与 ARM64 架构。
+
 ---
 
 ## 核心亮点
 
-| 亮点 | 说明 |
-|---|---|
-| 🖥️ **统一 Web 管理** | 独立控制台接管 HTTP 80 / HTTPS 443，深浅双主题、响应式布局 |
-| 🧭 **原生网络融合** | 接口数据直接来自 netifd / ubus / UCI，真实反映 OpenWrt 网络状态；支持 IPv4/IPv6、VLAN、WiFi |
-| 🔍 **内核级应用识别** | 自研 内核模块，支持 500+ 应用特征、IP/IP 段匹配、按时长/流量管控 |
-| 🛡️ **多层安全防护** | nftables 自研防火墙 + IPS + 网络对象联动，规则即时下发 |
-| 🔐 **企业级 SSL VPN** | 基于 SSLVPN协议，支持用户/证书/策略组/动态地址组，与防火墙策略联动 |
-| ⚡ **转发加速** | nftables flowtable + DPI 门控，为已识别应用开快速通道，降低 CPU 负载 |
-| 📊 **全维度可视化** | 系统资源、网络 IO、连接状态、流量图表、在线用户实时监控 |
-| 🧩 **在线组件** | S-Box 代理、IPS、DDNS-go 等按需启用，wrapper 化在线分发 |
+| 亮点                 | 说明                                                                    |
+| ------------------ | --------------------------------------------------------------------- |
+| 🖥️ **统一 Web 管理**  | 独立控制台接管 HTTP 80 / HTTPS 443，深浅双主题、响应式布局                               |
+| 🧭 **原生网络融合**      | 接口数据直接来自 netifd / ubus / UCI，真实反映 OpenWrt 网络状态；支持 IPv4/IPv6、VLAN、WiFi |
+| 🔍 **内核级应用识别**     | 自研 内核模块，支持 500+ 应用特征、IP/IP 段匹配、按时长/流量管控                               |
+| 🛡️ **多层安全防护**     | nftables 自研防火墙 + IPS + 网络对象联动，规则即时下发                                  |
+| 🔐 **企业级 SSL VPN** | 基于 SSLVPN协议，支持用户/证书/策略组/动态地址组，与防火墙策略联动                                |
+| ⚡ **转发加速**         | nftables flowtable + DPI 门控，为已识别应用开快速通道，降低 CPU 负载                     |
+| 📊 **全维度可视化**      | 系统资源、网络 IO、连接状态、流量图表、在线用户实时监控                                         |
+| 🧩 **在线组件**        | S-Box 代理、IPS、DDNS-go 等按需启用，wrapper 化在线分发                              |
 
 ---
-
 
 ## 📸 功能模块详解
 
 ### 1. 系统配置
 
 #### 系统信息
+
 集中展示设备运行状态与资源占用：CPU、内存、网络 IO 实时曲线，系统版本、内核、运行时间、在线 VPN 用户等关键信息一屏掌握。
 
-<p align="center">
-  <img src="images/03-systeminfo.png" alt="系统信息" width="900"/>
+<p align="center">  
+  <img src="images/03-systeminfo.png" alt="系统信息" width="900"/>  
 </p>
 
 #### 登录与安全
+
 登录页支持品牌化 Logo 展示，深浅主题自动适配；提供修改密码、诊断日志下载、SSL 证书配置等安全运维入口。
 
-<p align="center">
-  <img src="images/01-login.png" alt="登录页" width="900"/>
+<p align="center">  
+  <img src="images/01-login.png" alt="登录页" width="900"/>  
 </p>
 
-<p align="right"><a href="#目录">↑ 返回目录</a></p>
+<p align="right">[↑ 返回目录](#目录)</p>
 
 ### 2. 网络配置
 
 #### 接口管理
+
 网络配置页面直接读取网络状态（netifd/ubus/UCI），列表展示接口名称、接入方式、所属区域、绑定设备、MAC、IP 地址、收发流量与网卡状态。支持添加接口、在线接口操作、WiFi 管理，以及 LAN/WAN 区域的 IPv6 自动获取（内核 SLAAC）。
 
-<p align="center">
-  <img src="images/04-networkconf.png" alt="网络配置" width="900"/>
+<p align="center">  
+  <img src="images/04-networkconf.png" alt="网络配置" width="900"/>  
 </p>
 
 #### 路由管理
+
 管理策略路由与静态路由，支持多线路选路、基于源地址的路由策略，并与防火墙 mark / 加速规则协同。
 
-<p align="center">
-  <img src="images/05-routeconf.png" alt="路由管理" width="900"/>
+<p align="center">  
+  <img src="images/05-routeconf.png" alt="路由管理" width="900"/>  
 </p>
 
 #### DNS 服务
+
 配置上游 DNS 服务器、缓存策略与 DNS6，支持按接口下发，保障内网名称解析高效可靠。
 
-<p align="center">
-  <img src="images/06-dnsservconf.png" alt="DNS 服务" width="900"/>
+<p align="center">  
+  <img src="images/06-dnsservconf.png" alt="DNS 服务" width="900"/>  
 </p>
 
 #### DHCP 服务
+
 管理地址池、租约时间与网关/DNS 下发；支持 IPv6 SLAAC / RA 配置（ULA 自动地址、阿里 DNS6），地址分配结果可在「日志审计 → 地址分配」中查看。
 
-<p align="center">
-  <img src="images/07-dhcpservconf.png" alt="DHCP 服务" width="900"/>
+<p align="center">  
+  <img src="images/07-dhcpservconf.png" alt="DHCP 服务" width="900"/>  
 </p>
 
 #### 转发加速
+
 基于 nftables flowtable 的 NAT 转发加速，为已确认安全的连接建立快速通道，降低 CPU 负载。默认关闭，支持 DPI 门控（仅对已识别应用加速）、协议选择与多 WAN 绑定，保存即生效、开机自动下发。
 
-<p align="center">
-  <img src="images/08-flowaccel.png" alt="转发加速" width="900"/>
+<p align="center">  
+  <img src="images/08-flowaccel.png" alt="转发加速" width="900"/>  
 </p>
 
 #### S-Box 代理（高级版）
+
 集成 ，提供入站配置、出站配置、路由规则、用户管理、运行日志五个维度管理。支持服务状态控制与配置热加载。
 
-<p align="center">
-  <img src="images/09-singbox.png" alt="S-Box 代理" width="900"/>
+<p align="center">  
+  <img src="images/09-singbox.png" alt="S-Box 代理" width="900"/>  
 </p>
 
-<p align="right"><a href="#目录">↑ 返回目录</a></p>
+<p align="right">[↑ 返回目录](#目录)</p>
 
 ### 3. 上网行为管理
 
 #### 行为分析
+
 基于内核模块实时分析内网终端的应用使用情况，按应用、分类、终端多维度展示，支持流量与时长统计。
 
-<p align="center">
-  <img src="images/10-appfilter-behavior.png" alt="行为分析" width="900"/>
+<p align="center">  
+  <img src="images/10-appfilter-behavior.png" alt="行为分析" width="900"/>  
 </p>
 
 #### 策略管理
+
 以策略组为单位配置应用管控，支持按应用 / 应用分类 / 时间时段 / 网络对象 / 终端组合匹配，动作包含允许与阻断。网络对象增删改后即时联动下发内核规则。
 
-<p align="center">
-  <img src="images/11-appfilter-policy.png" alt="行为策略管理" width="900"/>
+<p align="center">  
+  <img src="images/11-appfilter-policy.png" alt="行为策略管理" width="900"/>  
 </p>
 
 #### 特征库
+
 内置应用识别特征库，支持在线订阅 Key、版本核对与手动上传更新。系统每 8 小时自动核对一次订阅版本，日志不记录 Key 明文。
 
-<p align="center">
-  <img src="images/12-appfilter-feature.png" alt="应用特征库" width="900"/>
+<p align="center">  
+  <img src="images/12-appfilter-feature.png" alt="应用特征库" width="900"/>  
 </p>
 
 #### 终端管理
+
 展示内网终端的识别结果、在线状态与备注名称，支持按终端维度配置策略与限速。
 
-<p align="center">
-  <img src="images/13-macfilter.png" alt="终端管理" width="900"/>
+<p align="center">  
+  <img src="images/13-macfilter.png" alt="终端管理" width="900"/>  
 </p>
 
 #### 网络对象
+
 统一管理 IP、IP 段与地址组对象，作为上网行为策略、防火墙规则、VPN 策略的公共引用单元，减少重复配置。
 
-<p align="center">
-  <img src="images/14-netobj.png" alt="网络对象" width="900"/>
+<p align="center">  
+  <img src="images/14-netobj.png" alt="网络对象" width="900"/>  
 </p>
 
-<p align="right"><a href="#目录">↑ 返回目录</a></p>
+<p align="right">[↑ 返回目录](#目录)</p>
 
 ### 4. 防火墙
 
 基于自研 nftables（`inet edgewrt` 表）实现，与官方 firewall4 隔离共存。支持 UTM 规则、NAT 转发规则、端口映射，规则变更即时重下发。
 
 #### 规则定义
-<p align="center">
-  <img src="images/15-utmrule.png" alt="规则定义" width="900"/>
+
+<p align="center">  
+  <img src="images/15-utmrule.png" alt="规则定义" width="900"/>  
 </p>
 
 #### 转发规则
-<p align="center">
-  <img src="images/16-natrule.png" alt="转发规则" width="900"/>
+
+<p align="center">  
+  <img src="images/16-natrule.png" alt="转发规则" width="900"/>  
 </p>
 
 #### 映射规则
-<p align="center">
-  <img src="images/17-maprule.png" alt="映射规则" width="900"/>
+
+<p align="center">  
+  <img src="images/17-maprule.png" alt="映射规则" width="900"/>  
 </p>
 
-<p align="right"><a href="#目录">↑ 返回目录</a></p>
+<p align="right">[↑ 返回目录](#目录)</p>
 
 ### 5. 入侵防护
 
 #### IPS 防御（高级版）
+
 入侵防御系统，支持规则集管理、防护 / 检测模式切换、日志级别设置，以及 IPS 事件审计。通过 NFQUEUE 与防火墙联动，对命中规则流量执行阻断。
 
-<p align="center">
-  <img src="images/20-ips.png" alt="IPS 防御" width="900"/>
+<p align="center">  
+  <img src="images/20-ips.png" alt="IPS 防御" width="900"/>  
 </p>
 
-<p align="right"><a href="#目录">↑ 返回目录</a></p>
+<p align="right">[↑ 返回目录](#目录)</p>
 
 ### 6. VPN 配置
 
 基于  的企业级 SSL VPN 方案，提供完整的服务、节点、证书、用户、策略管理闭环。
 
 #### 服务管理
+
 查看 VPN 服务运行状态与在线用户列表（用户、来源、代理、主机名、连接时长等），支持服务启停。
 
-<p align="center">
-  <img src="images/21-vpnservconf.png" alt="VPN 服务管理" width="900"/>
+<p align="center">  
+  <img src="images/21-vpnservconf.png" alt="VPN 服务管理" width="900"/>  
 </p>
 
 #### 节点管理 / 证书管理
+
 管理接入节点与 CA / 服务端 / 客户端证书。
 
-<p align="center">
-  <img src="images/22-vnodemgr.png" alt="VPN 节点管理" width="900"/>
+<p align="center">  
+  <img src="images/22-vnodemgr.png" alt="VPN 节点管理" width="900"/>  
 </p>
 
-<p align="center">
-  <img src="images/23-certmgr.png" alt="VPN 证书管理" width="900"/>
+<p align="center">  
+  <img src="images/23-certmgr.png" alt="VPN 证书管理" width="900"/>  
 </p>
 
 #### 策略管理
+
 以 ProfileXML 方式配置客户端策略，支持策略组、路由推送、DNS 下发。VPN 拨入客户端 IP 会自动加入动态地址组，与防火墙策略联动。
 
-<p align="center">
-  <img src="images/25-policyconf.png" alt="VPN 策略管理" width="900"/>
+<p align="center">  
+  <img src="images/25-policyconf.png" alt="VPN 策略管理" width="900"/>  
 </p>
 
-<p align="right"><a href="#目录">↑ 返回目录</a></p>
+<p align="right">[↑ 返回目录](#目录)</p>
 
 ### 7. 流量统计
 
 #### 流量图表
+
 按主机维度展示流量趋势，服务端滚动采样历史数据，不依赖外部数据库。
 
-<p align="center">
-  <img src="images/26-traffic.png" alt="流量图表" width="900"/>
+<p align="center">  
+  <img src="images/26-traffic.png" alt="流量图表" width="900"/>  
 </p>
 
 #### 主机限速
+
 对指定主机进行带宽限速，满足带宽分配与公平使用需求。
 
-<p align="center">
-  <img src="images/27-traffic-rate.png" alt="主机限速" width="900"/>
+<p align="center">  
+  <img src="images/27-traffic-rate.png" alt="主机限速" width="900"/>  
 </p>
 
-<p align="right"><a href="#目录">↑ 返回目录</a></p>
+<p align="right">[↑ 返回目录](#目录)</p>
 
-<p align="right"><a href="#目录">↑ 返回目录</a></p>
+<p align="right">[↑ 返回目录](#目录)</p>
 
 ---
 
@@ -276,6 +301,6 @@ export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 ---
 
-<div align="center">
-  <sub>EdgeWRT — 让网络边界更智能、更安全</sub>
+<div align="center">  
+  <sub>EdgeWRT — 让网络边界更智能、更安全</sub>  
 </div>
